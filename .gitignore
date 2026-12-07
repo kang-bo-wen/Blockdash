@@ -1,0 +1,8 @@
+/node_modules/
+/dist/
+/*.apk
+/*.exe
+/desktop-check.png
+/mobile-check.png
+/Michael Cassette - United.mp3
+npm-debug.log*

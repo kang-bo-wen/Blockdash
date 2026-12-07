@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090b10" />
+    <meta name="description" content="按住上升，松手坠落，积蓄势能并冲破障碍。" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>BLOCKDASH</title>
+  </head>
+  <body>
+    <audio id="lobbyMusic" src="/lobby.m4a" preload="auto" loop></audio>
+    <main id="app">
+      <canvas id="game" aria-label="BLOCKDASH 游戏区域"></canvas>
+      <div class="screen-grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand" aria-label="BLOCKDASH">
+          <span class="brand-mark"></span>
+          <span>BLOCKDASH</span>
+        </div>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚙</span> 设置</button>
+      </header>
+
+      <section id="hud" class="hud hidden">
+        <div class="score-block">
+          <span class="hud-label">SCORE</span>
+          <strong id="score">0000</strong>
+        </div>
+        <div class="best-block">
+          <span class="hud-label">BEST</span>
+          <strong id="best">0000</strong>
+        </div>
+      </section>
+
+      <section id="startPanel" class="panel start-panel">
+        <div class="title-lockup">
+          <h1 aria-label="BLOCKDASH"><canvas id="titleArt" width="30" height="16" aria-hidden="true"></canvas></h1>
+        </div>
+        <fieldset class="difficulty route-selector">
+          <legend>航线</legend>
+          <label><input type="radio" name="difficulty" value="sky" /><span><i aria-hidden="true">▲</i>天空群岛</span></label>
+          <label><input type="radio" name="difficulty" value="advanced" checked /><span><i aria-hidden="true">▦</i>夜之城</span></label>
+          <label><input type="radio" name="difficulty" value="deep" /><span><i aria-hidden="true">≈</i>深海</span></label>
+          <label><input type="radio" name="difficulty" value="hard" /><span><i aria-hidden="true">✦</i>小行星带</span></label>
+        </fieldset>
+        <button id="startBtn" class="primary-btn" type="button">
+          <span>开始游戏</span><b>→</b>
+        </button>
+        <div class="controls">
+          <div><kbd>↑</kbd><span>按住上升</span></div>
+          <div><kbd>SPACE</kbd><span>冲刺</span></div>
+          <div class="missile-hint"><kbd>→</kbd><span>导弹</span></div>
+        </div>
+      </section>
+      <button id="characterEntry" class="character-entry" type="button" aria-label="选择角色" aria-controls="characterFocus"></button>
+      <section id="characterFocus" class="character-focus" aria-label="选择角色" inert>
+        <button id="characterBack" class="character-back focus-back" type="button">← 退出</button>
+        <output id="focusedName" class="focus-name" aria-live="polite">GG</output>
+        <button id="characterPrev" class="focus-arrow prev" type="button" aria-label="上一个角色">‹</button>
+        <button id="characterNext" class="focus-arrow next" type="button" aria-label="下一个角色">›</button>
+      </section>
+      <dialog id="settingsScreen" class="character-screen settings-screen" aria-labelledby="settingsTitle">
+        <section class="settings-panel">
+          <header class="character-header">
+            <button id="settingsBack" class="character-back" type="button" aria-label="返回" autofocus>←</button>
+            <h2 id="settingsTitle">设置</h2>
+          </header>
+          <label class="setting"><span>背景音乐</span><input id="musicVolume" type="range" min="0" max="100" value="55"><output for="musicVolume"></output></label>
+          <label class="setting"><span>游戏音效</span><input id="effectsVolume" type="range" min="0" max="100" value="75"><output for="effectsVolume"></output></label>
+          <label class="setting"><span>震屏与闪光</span><input id="screenEffects" type="checkbox" checked></label>
+        </section>
+      </dialog>
+
+      <section id="gameOverPanel" class="panel result-panel hidden">
+        <h2>GAME OVER</h2>
+        <div class="result-score"><span>本局得分</span><strong id="finalScore">0</strong></div>
+        <div id="newBest" class="new-best hidden">NEW BEST</div>
+        <button id="retryBtn" class="primary-btn" type="button"><span>再来一局</span><b>↻</b></button>
+        <button id="menuBtn" class="menu-btn" type="button">返回主菜单</button>
+      </section>
+
+      <div id="countdown" class="countdown hidden" role="status"></div>
+      <div id="dashText" class="dash-text" aria-hidden="true">DASH!</div>
+    </main>
+    <div id="boot" class="boot">
+        <div class="boot-card">
+          <div class="boot-mark" aria-hidden="true"></div>
+          <p>A cobbwayne's game</p>
+          <div class="boot-meter" aria-hidden="true"></div>
+        </div>
+    </div>
+    <script type="module" src="/src/game.js"></script>
+  </body>
+</html>
