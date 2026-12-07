@@ -20,7 +20,7 @@
     "artifactName": "BLOCKDASH-Windows-Setup.${ext}",
     "directories": { "output": "desktop/release" },
     "files": ["desktop/main.cjs", "dist/**/*"],
-    "win": { "icon": "desktop/blockdash.svg", "signExecutable": false },
+    "win": { "icon": "public/icon.svg", "signExecutable": false },
     "nsis": { "createDesktopShortcut": true, "createStartMenuShortcut": true }
   }
 }
